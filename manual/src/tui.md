@@ -116,7 +116,7 @@ A binding is rebound in the TUI config by the name in the last column, e.g. `bin
 | `ctrl+j` / `ctrl+k`, `ctrl+down` / `ctrl+up` | down / up, stopping only at file headers, hunk headers and commits | `root.move_down` / `root.move_up` |
 | `alt+j` / `alt+k`, `alt+down` / `alt+up` | next / previous section at the same level | `root.move_next_section` / `root.move_prev_section` |
 | `alt+h`, `alt+left` | the file or commit containing the cursor | `root.move_parent_section` |
-| `space` / `backspace`, `pagedown` / `pageup` | page down / up | `root.full_page_down` / `root.full_page_up` |
+| `space`, `pagedown` / `pageup` | page down / up | `root.full_page_down` / `root.full_page_up` |
 | `ctrl+d` / `ctrl+u` | half page down / up | `root.half_page_down` / `root.half_page_up` |
 | `g g` / `G` | top / bottom | `root.move_top` / `root.move_bottom` |
 | `ctrl+e` / `ctrl+y` | scroll down / up without moving the cursor | `root.scroll_view_down` / `root.scroll_view_up` |
@@ -164,7 +164,7 @@ These run the git command again and render the view again.
 | key | action | binding |
 |---|---|---|
 | `:` | edit the git command | `root.edit_git_command` |
-| `d` | hide the file under the cursor | `root.hide_file` |
+| `backspace` | hide the file under the cursor | `root.hide_file` |
 | `&` | set which files to show | `root.file_patterns` |
 | `U` | set the diff context | `root.diff_context` |
 | `+` / `-` | wider / narrower diff context | `root.wider_diff_context` / `root.narrower_diff_context` |
@@ -190,6 +190,7 @@ These run the git command again and render the view again.
 | key | action | binding |
 |---|---|---|
 | `y` | copy the commit's hash | `root.copy_hash` |
+| `d` | diff from the commit under the cursor to `HEAD` | `root.diff_to_head` |
 | `Y` | list branches and tags | `root.show_refs` |
 | `B` | blame the file of the diff line under the cursor | `root.blame` |
 | `h` `?` | help | `root.help_menu` |
