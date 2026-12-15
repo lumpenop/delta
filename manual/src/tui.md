@@ -271,7 +271,7 @@ You can write comment threads on the lines of a diff or a file. Use them to revi
 | `K` | delete the comment | `root.discard` |
 | `@` | send a message to a coding agent | `root.message_agent` |
 
-In the comment box, `enter` or `ctrl+s` saves, `shift+enter` or `ctrl+j` starts a new line, `ctrl+z` and `ctrl+shift+z` undo and redo, and `esc` closes the box, asking first if you have changed the text. Inside tmux, `shift+enter` works only with tmux's `extended-keys` option on. Comments are rendered as markdown. `up` and `down` move through a thread one comment at a time.
+In the comment box, `enter` or `ctrl+s` saves, `@@` saves and asks a coding agent to respond (see [Coding agents](#coding-agents)), `shift+enter` or `ctrl+j` starts a new line, `ctrl+z` and `ctrl+shift+z` undo and redo, and `esc` closes the box, asking first if you have changed the text. Inside tmux, `shift+enter` works only with tmux's `extended-keys` option on. Comments are rendered as markdown. `up` and `down` move through a thread one comment at a time.
 
 A thread stays on its line when the code changes. If the line is edited, the thread is marked as having a changed line. If the line is deleted, the thread is marked outdated.
 
@@ -302,6 +302,8 @@ delta does not start coding agents. You run an agent yourself, for example in an
 1. Give the agent the instructions printed by `delta --agent-instructions`, for example as a skill.
 2. Ask the agent to listen for messages from delta. It runs `delta tui threads listen`, which waits for a message. The agent listens to the worktree or directory it runs in; if the TUI is in another one, tell the agent which.
 3. In the TUI, press `@` on a thread, or anywhere else to send a message about the whole review or file, and type your message. The agent's progress and its reply appear in the thread. The thread's border pulses until the agent replies.
+
+The quickest way to ask an agent about a line is to write your comment and finish it by typing `@@`: this saves the comment and asks the agent to respond to it, in one step. A pasted `@@` is text.
 
 `@<name>` in a message sends it only to the agent that listens with `--agent <name>`. Typing `/` in the empty `@` prompt lists prompts to send: `walkthrough`, `review`, and prompts of your own. In a prompt, `{range}` is replaced with the review's commit range. A prompt starting with `@` is read from that file:
 
