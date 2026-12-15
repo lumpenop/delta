@@ -336,15 +336,13 @@ By default, each thread is drawn in a box, in a light or a dark theme for delta'
 `H` lists these, `plus-minus-markers` (which keeps the `+`/`-` at the start of each line, for copying a diff as a patch; delta calls it `keep-plus-minus-markers`), and every feature defined in your git config as `[delta "name"]` (see TUI config), in a column beside your shell commands and views. The keys for using the list are under Keys; a key you give a feature there is saved in git config. Or set them yourself:
 
 ```gitconfig
-# These are the defaults. Keys set here replace all of them.
 [delta]
-    feature-key = side-by-side S
-    feature-key = line-numbers L
-    feature-key = difftastic *
-    feature-key = render-markdown #
+    feature-key = side-by-side e
+    feature-key = line-numbers none
+    feature-key = my-command ctrl+p
 ```
 
-A feature key is a character, or a key with modifiers written as bindings write keys, such as `ctrl+p`. A feature key replaces any default binding of the same key. If a binding you set with `bind` uses the same key, or a key sequence that starts with it, the TUI shows an error and leaves out the feature key.
+A feature key set here is used in place of that feature's default key; the other defaults stay. `none` removes a feature's default key. Giving a feature a key that another feature has by default takes it from that feature. A feature key is a character, or a key with modifiers written as bindings write keys, such as `ctrl+p`. A feature key replaces any default binding of the same key. If a binding you set with `bind` uses the same key, or a key sequence that starts with it, the TUI shows an error and leaves out the feature key.
 
 ## Color themes
 
